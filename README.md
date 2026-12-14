@@ -93,7 +93,14 @@ The two collections share a **One-to-Many (`1:N`)** relationship via `customer_i
 
 ---
 
-## 6. Repository Structure
+## 6. How to Reproduce (Import & Execution Order)
+1. Import `blinkit_customers.csv` (excluding PII fields) into `blinkit_crm.customers` and `blinkit_customer_feedback.csv` into `blinkit_crm.customer_feedback` via MongoDB Compass or `mongoimport`.
+2. Execute scripts sequentially in `mongosh`: `01_validation_and_indexes.js` → `02_business_problem_1_satisfaction.js` → `03_business_problem_2_retention.js`.
+3. Ensure `.env` (containing `MONGO_URI`) is listed in `.gitignore` and never committed.
+
+---
+
+## 7. Repository Structure
 * `queries/01_validation_and_indexes.js` — Collection counts, PII-masking verification, and `$lookup` referential integrity check.
 * `queries/02_business_problem_1_satisfaction.js` — 4 MongoDB aggregation pipelines analyzing negative feedback rates, top complaints, 1–2 star severity, and monthly trends.
 * `queries/03_business_problem_2_retention.js` — 4 MongoDB aggregation pipelines analyzing segment revenue/CLV, `$lookup` feedback participation, silent users, and high-value churn targets.
