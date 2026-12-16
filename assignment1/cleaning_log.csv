@@ -1,0 +1,18 @@
+Issue,Before,After,Action
+Patient documents,15030,15000,Deduplicate exact copies
+Appointment documents,60040,59866,Deduplicate 40 and exclude 134
+Duplicate patient IDs,30,0,Group by business key
+Duplicate appointment IDs,40,0,Group by business key
+String registration dates,15030,0,Convert to BSON Date
+String visit dates,60040,0,Convert to BSON Date
+String fees,120,0,Strip currency mark trim and convert
+Negative numeric fees,45,0,Apply observed fixed fee schedule
+Noncanonical statuses,180,0,Normalize allowed status labels
+Orphan appointments,35,0,Exclude from clean
+Pre-registration appointments,20,0,Exclude from clean
+Status diagnosis conflict,79,0,Exclude after prior checks
+Null blood group,465,463,Preserve unknown; deduplicate
+Null insurance,2990,2980,Preserve unknown; deduplicate
+Invalid ages,0,0,None
+
+
